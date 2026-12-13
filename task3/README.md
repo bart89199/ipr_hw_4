@@ -2,6 +2,22 @@
 
 ![схема](./img/plan.png)
 
+
+### Схема 2
+
+```mermaid
+flowchart TD
+    C["Клиент"] --> LB["Балансировщик"]
+    subgraph G["Группа ВМ"]
+        W1["Обработчик 1"]
+        W2["Обработчик 2"]
+    end
+    LB --> W1
+    LB --> W2
+
+```
+
+
 # Видео обзор
 
 https://disk.360.yandex.ru/i/j13vomWaP-S3Rw
