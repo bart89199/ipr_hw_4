@@ -8,7 +8,7 @@
 ```mermaid
 flowchart TD
     C["Клиент"] --> LB["Балансировщик"]
-    subgraph G["Группа ВМ"]
+    subgraph G["Группа виртуалок"]
         W1["vm 1"]
         W2["vm 2"]
     end
