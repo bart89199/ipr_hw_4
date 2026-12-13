@@ -9,11 +9,13 @@
 flowchart TD
     C["Клиент"] --> LB["Балансировщик"]
     subgraph G["Группа ВМ"]
-        W1["Обработчик 1"]
-        W2["Обработчик 2"]
+        W1["vm 1"]
+        W2["vm 2"]
     end
     LB --> W1
     LB --> W2
+    W1 --> R1["Hello from VM1!"]
+    W2 --> R2["Hello from VM2!"]
 
 ```
 
