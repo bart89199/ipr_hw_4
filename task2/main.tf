@@ -12,6 +12,34 @@ provider "yandex" {
   zone = "ru-central1-d"
 }
 
+resource "yandex_vpc_network" "network" {
+  name = "task2-net-tf"
+}
+
+resource "yandex_vpc_subnet" "subnet" {
+  name           = "subnet-task2-tf"
+  zone           = "ru-central1-d"
+  network_id     = yandex_vpc_network.network.id
+  v4_cidr_blocks = ["10.101.0.0/24"]
+}
+
+resource "yandex_vpc_security_group" "vm_group_sg" {
+  name       = "sec-group"
+  network_id = yandex_vpc_network.network.id
+  ingress {
+    description    = "Allow SSH"
+    protocol       = "TCP"
+    port           = 22
+    v4_cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    description    = "Allow all outcoming traffic"
+    protocol       = "ANY"
+    v4_cidr_blocks = ["0.0.0.0/0"]
+  }
+}
+
 resource "yandex_compute_disk" "boot-disk" {
   name     = "boot-disk"
   type     = "network-ssd"
@@ -35,24 +63,14 @@ resource "yandex_compute_instance" "vm" {
   }
 
   network_interface {
-    subnet_id = yandex_vpc_subnet.subnet.id
-    nat       = true
+    subnet_id          = yandex_vpc_subnet.subnet.id
+    nat                = true
+    security_group_ids = [yandex_vpc_security_group.vm_group_sg.id]
   }
 
   metadata = {
     user-data = file("${path.module}/cloud_config.yaml")
   }
-}
-
-resource "yandex_vpc_network" "network" {
-  name = "task2-net-tf"
-}
-
-resource "yandex_vpc_subnet" "subnet" {
-  name           = "subnet-task2-tf"
-  zone           = "ru-central1-d"
-  network_id     = yandex_vpc_network.network.id
-  v4_cidr_blocks = ["10.101.0.0/24"]
 }
 
 output "internal_ip_address_vm" {

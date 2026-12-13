@@ -5,4 +5,4 @@ users:
     shell: /bin/bash
     sudo: 'ALL=(ALL) NOPASSWD:ALL'
     ssh_authorized_keys:
-      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBwvYgj6dP7+nxocqN2w5w1ZbqzYbQTwJZWzpsdkU35k dasesuslov@edu.hse.ru
+      - 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBwvYgj6dP7+nxocqN2w5w1ZbqzYbQTwJZWzpsdkU35k dasesuslov@edu.hse.ru'

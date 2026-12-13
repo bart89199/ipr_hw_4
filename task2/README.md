@@ -38,11 +38,7 @@ export YC_CLOUD_ID=$(yc config get cloud-id)
 export YC_FOLDER_ID=$(yc config get folder-id)
 ```
 
-```bash
-export YC_TOKEN=$(yc iam create-token --impersonate-service-account-id aje31ues04gqq4r8prdt)
-export YC_CLOUD_ID=$(yc config get cloud-id)
-export YC_FOLDER_ID=$(yc config get folder-id)
-```
+`<идентификатор_сервисного_аккаунта>` - подставьте ваше значение
 
 ### Настройка terraform
 
