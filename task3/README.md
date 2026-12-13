@@ -19,7 +19,7 @@ zone-a, zone-e, zone-f нужны чтобы load balancer работал нор
 ![подсеть](./img/subnet.png)
 ![подсеть](./img/subnet-ip.png)
 
-Группы безопасности
+# Группы безопасности
 
 ![группы безопасности](./img/sec-groups.png)
 ![группы безопасности](./img/sec-group-vm.png)
